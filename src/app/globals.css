@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+
+
+/* ─── Theme Tokens (Tailwind v4 CSS-first config) ──────────────────────── */
+@theme {
+  /* Color palette */
+  --color-background:    hsl(220, 20%, 8%);
+  --color-foreground:    hsl(210, 40%, 98%);
+  --color-card:          hsl(222, 24%, 12%);
+  --color-card-fg:       hsl(210, 40%, 98%);
+  --color-primary:       hsl(38, 92%, 50%);
+  --color-primary-fg:    hsl(22, 20%, 10%);
+  --color-secondary:     hsl(217, 32%, 17%);
+  --color-secondary-fg:  hsl(210, 40%, 98%);
+  --color-muted:         hsl(217, 32%, 17%);
+  --color-muted-fg:      hsl(215, 20%, 65%);
+  --color-border:        hsl(217, 32%, 20%);
+
+  /* Font family */
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Border radius token */
+  --radius-lg: 0.75rem;
+
+  /* Animation durations */
+  --animate-pulse-slow: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ─── Global Base ─────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html {
+  height: -webkit-fill-available;
+  height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: hsl(220, 20%, 8%);
+  color: hsl(210, 40%, 98%);
+  font-family: var(--font-sans);
+  height: -webkit-fill-available;
+  height: 100dvh;
+  /* Prevent double-tap-to-zoom on touch devices */
+  touch-action: manipulation;
+  /* Subtle ambient background glow (static, zero JS overhead) */
+  background-image:
+    radial-gradient(ellipse 60% 40% at 10% 50%,  rgba(251, 170, 0, 0.045) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 60% at 90% 20%,  rgba(220, 100, 0, 0.05)  0%, transparent 70%);
+}
+
+button, a, input, textarea, select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ─── Keyframe Animations (GPU-only: transform + opacity) ──────────────── */
+
+@keyframes sun-orbit {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes avatar-pulse {
+  0%, 100% { box-shadow: 0 0 0 0   hsl(38 92% 50% / 0),    0 0 10px -2px hsl(38 92% 50% / 0.3); }
+  50%       { box-shadow: 0 0 0 4px hsl(38 92% 50% / 0.12), 0 0 16px -1px hsl(38 92% 50% / 0.5); }
+}
+
+@keyframes dot-bounce {
+  0%, 80%, 100% { transform: translateY(0);    opacity: 0.4; }
+  40%            { transform: translateY(-5px); opacity: 1;   }
+}
+
+@keyframes focus-glow {
+  0%, 100% { box-shadow: 0 0 0 2px hsl(38 92% 50% / 0.25); }
+  50%       { box-shadow: 0 0 0 3px hsl(38 92% 50% / 0.45), 0 0 20px -4px hsl(38 92% 50% / 0.3); }
+}
+
+@keyframes msg-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.08); }
+}
+
+/* ─── Reusable Class Utilities ──────────────────────────────────────────── */
+
+/* Glassmorphism card */
+.glass-panel {
+  background: hsl(222, 24%, 12%, 0.55);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid hsl(217, 32%, 20%, 0.6);
+  box-shadow: 0 8px 32px hsl(0 0% 0% / 0.25), inset 0 1px 0 hsl(255 100% 100% / 0.05);
+}
+
+/* Surya avatar animated glow */
+.avatar-surya {
+  animation: avatar-pulse 3s ease-in-out infinite;
+  will-change: box-shadow;
+}
+
+/* Sun icon slow rotation */
+.sun-spin {
+  animation: sun-orbit 12s linear infinite;
+  will-change: transform;
+}
+
+/* Outer glow ring pulse */
+.ring-pulse {
+  animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* Message slide-in from bottom */
+.msg-appear {
+  animation: msg-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+/* Stat card (sidebar) */
+.stat-card {
+  background: hsl(217, 32%, 17%, 0.5);
+  border: 1px solid hsl(255 100% 100% / 0.05);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.stat-card:hover {
+  border-color: hsl(38 92% 50% / 0.25);
+  box-shadow: 0 0 20px -8px hsl(38 92% 50% / 0.3);
+}
+
+/* Chat input wrapper */
+.chat-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 9999px;
+  background: hsl(217, 32%, 17%, 0.4);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid hsl(217, 32%, 20%, 0.6);
+  box-shadow: 0 8px 32px hsl(0 0% 0% / 0.25), inset 0 1px 0 hsl(255 100% 100% / 0.05);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.chat-input-wrap:focus-within {
+  animation: focus-glow 2s ease-in-out infinite;
+  border-color: hsl(38 92% 50% / 0.5);
+}
+
+/* Send button */
+.btn-send {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;   /* WCAG minimum touch target */
+  height: 44px;
+  border-radius: 9999px;
+  background: hsl(38, 92%, 50%);
+  color: hsl(22, 20%, 10%);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  will-change: transform;
+}
+.btn-send:not(:disabled):hover  {
+  background: hsl(38, 92%, 45%);
+  transform: scale(1.06);
+  box-shadow: 0 0 16px -3px hsl(38 92% 50% / 0.55);
+}
+.btn-send:not(:disabled):active { transform: scale(0.96); }
+.btn-send:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Typing dots */
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: hsl(38, 92%, 50%);
+  animation: dot-bounce 1.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.dot:nth-child(1) { animation-delay: 0s; }
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* iOS safe area support */
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.safe-top    { padding-top:    env(safe-area-inset-top,    0px); }
+
+/* ─── Cross-platform Scrollbar ──────────────────────────────────────────── */
+/* Webkit (Chrome, Edge, Safari, iOS Safari, Android Chrome) */
+::-webkit-scrollbar       { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: hsl(217, 32%, 20%); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(215, 20%, 40%); }
+
+/* Firefox */
+* { scrollbar-width: thin; scrollbar-color: hsl(217, 32%, 20%) transparent; }

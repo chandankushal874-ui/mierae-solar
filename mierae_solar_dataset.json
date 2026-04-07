@@ -1,0 +1,48 @@
+{
+  "company_name": "Mierae Solar",
+  "chatbot_name": "Surya",
+  "government_schemes": [
+    {
+      "name": "PM Surya Ghar Yojana",
+      "status": "Active",
+      "target": "1 Crore Households",
+      "max_subsidy": "₹78,000",
+      "subsidy_percentage": "Up to 40%",
+      "benefits": [
+        "300 free electricity units per month",
+        "Low-interest loans at ~6.75%",
+        "Collateral-free EMI options"
+      ],
+      "official_portal": "pmsuryaghar.gov.in"
+    }
+  ],
+  "system_sizing_guide": [
+    { "monthly_bill_range": "₹500 - ₹1,500", "recommended_size": "2kW" },
+    { "monthly_bill_range": "₹1,500 - ₹3,000", "recommended_size": "3kW" },
+    { "monthly_bill_range": "₹3,000 - ₹6,000", "recommended_size": "5kW" },
+    { "monthly_bill_range": "> ₹6,000", "recommended_size": "8kW - 10kW" }
+  ],
+  "financials": {
+    "emi_range": "₹2,000 - ₹3,000 per month",
+    "payback_period_years": "4 - 5 years",
+    "system_lifespan_years": "25+ years",
+    "warranty_period_years": "25 years",
+    "net_metering": "Excess solar units exported back to the grid for credit"
+  },
+  "objection_handling": [
+    {
+      "objection": "Too expensive",
+      "counter_point": "Focus on EMI being lower than monthly current bill; show government subsidy covers almost half."
+    },
+    {
+      "objection": "Rented house",
+      "counter_point": "Politely explain the scheme targets homeowners but offer to reconnect when they own."
+    },
+    {
+      "objection": "Maintenance",
+      "counter_point": "Explain that solar panels only need simple cleaning and have no moving parts."
+    }
+  ],
+  "service_areas": ["Andhra Pradesh", "Telangana", "Odisha"],
+  "headquarters": "Gachibowli, Hyderabad"
+}
