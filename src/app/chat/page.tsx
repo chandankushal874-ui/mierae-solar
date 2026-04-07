@@ -1,7 +1,7 @@
 'use client';
 
 import { useChat } from '@ai-sdk/react';
-import { FormEvent, useEffect, useRef, KeyboardEvent, useState } from 'react';
+import { FormEvent, useEffect, useRef, KeyboardEvent, useState, Suspense } from 'react';
 import { Sun, Send, ShieldCheck, Zap, User, IndianRupee, ArrowLeft, CheckCircle } from 'lucide-react';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
@@ -82,8 +82,8 @@ function StatCard({ icon, iconClass, title, description }: {
   );
 }
 
-// ─── Main Chat Page ───────────────────────────────────────────────────────────
-export default function ChatPage() {
+// ─── Main Chat Interface (Internal) ───────────────────────────────────────────
+function ChatInterface() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const lang = searchParams.get('lang') || 'english';
@@ -382,5 +382,17 @@ export default function ChatPage() {
         </div>
       </main>
     </div>
+  );
+}
+
+export default function ChatPage() {
+  return (
+    <Suspense fallback={
+      <div className="flex h-screen items-center justify-center bg-background text-primary">
+        <Sun size={48} className="sun-spin" />
+      </div>
+    }>
+      <ChatInterface />
+    </Suspense>
   );
 }
